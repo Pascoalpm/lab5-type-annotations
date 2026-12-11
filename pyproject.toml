@@ -1,0 +1,37 @@
+[project]
+name = "lab5-type-annotations"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.7.1",
+    "pytest>=7.0",
+    "ruff>=0.1.14",
+    "black>=23.9.1",
+    "isort>=5.12.0",
+    "taskipy>=1.12.0",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.black]
+line-length = 88
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.taskipy.tasks]
+lint = "ruff check ."
+format = "black . && isort ."
+check = "mypy ."
+test = "pytest -q"
+all = "task format && task lint && task check && task test"
