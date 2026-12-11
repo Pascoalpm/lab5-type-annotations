@@ -1,5 +1,5 @@
 from src.zadanie1 import add_check
-from src.zadanie2 import typing_examples
+from src.zadanie2 import universal_first
 
 
 def main() -> None:
@@ -8,8 +8,7 @@ def main() -> None:
     add_check.safe_add("5", 10)
 
     print("\nЗадание 2")
-    print(typing_examples.normalize("3,14"))
-    print(typing_examples.find_user_id("Alice"))
+    print(universal_first.get_first([10, 20, 30]))
 
 
 if __name__ == "__main__":
